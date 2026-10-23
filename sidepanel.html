@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research Capture</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: #1d4ed8;
+      color: white;
+      flex-shrink: 0;
+    }
+    .header-title { font-weight: 600; font-size: 14px; }
+    .header-actions { display: flex; gap: 6px; }
+    .icon-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: white;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 13px;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.25); }
+
+    /* ── Top controls ── */
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e5e7eb;
+      flex-shrink: 0;
+    }
+    select {
+      flex: 1;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 12px;
+      background: white;
+      color: #374151;
+      cursor: pointer;
+    }
+    select:focus { outline: none; border-color: #3b82f6; }
+
+    /* ── Page info bar ── */
+    .page-info {
+      padding: 7px 14px;
+      background: #f0f9ff;
+      border-bottom: 1px solid #bae6fd;
+      flex-shrink: 0;
+    }
+    .page-info-title {
+      font-weight: 500;
+      color: #0369a1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 12px;
+    }
+    .page-info-url {
+      font-size: 10px;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .page-info-empty { color: #94a3b8; font-size: 12px; font-style: italic; }
+
+    /* ── Fields (scrollable) ── */
+    .fields-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+    }
+    .field-group { margin-bottom: 9px; }
+    label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      padding: 6px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #111827;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.1);
+    }
+    textarea { resize: vertical; min-height: 55px; }
+
+    /* ── Bottom action area ── */
+    .bottom-area {
+      flex-shrink: 0;
+      border-top: 1px solid #e5e7eb;
+      padding: 10px 14px;
+      background: #fafafa;
+    }
+    .btn-row { display: flex; gap: 6px; margin-bottom: 6px; }
+    button {
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+    .btn-secondary {
+      flex: 1;
+      background: white;
+      border-color: #d1d5db;
+      color: #374151;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #f3f4f6; }
+
+    .btn-ai {
+      flex: 1;
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .btn-ai:hover:not(:disabled) { background: #dbeafe; }
+
+    .btn-primary {
+      width: 100%;
+      background: #16a34a;
+      color: white;
+      border-color: #16a34a;
+      font-size: 13px;
+      padding: 8px;
+    }
+    .btn-primary:hover:not(:disabled) { background: #15803d; }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ── Status ── */
+    .status {
+      margin-top: 6px;
+      font-size: 11px;
+      min-height: 16px;
+      text-align: center;
+    }
+    .status.success { color: #16a34a; }
+    .status.error   { color: #dc2626; }
+    .status.loading { color: #6b7280; }
+
+    /* ── Clear button ── */
+    .clear-link {
+      display: block;
+      text-align: right;
+      font-size: 10px;
+      color: #9ca3af;
+      cursor: pointer;
+      margin-bottom: 4px;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .clear-link:hover { color: #6b7280; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="header-title">Research Capture</span>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-settings" title="Settings">⚙ Settings</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <select id="category">
+      <option value="hotel">🏨 Hotel</option>
+      <option value="restaurant">🍽 Restaurant</option>
+      <option value="supplier">📦 Supplier</option>
+      <option value="other">📋 Other</option>
+    </select>
+    <select id="client">
+      <option value="">— Client —</option>
+    </select>
+  </div>
+
+  <div class="page-info" id="page-info">
+    <div class="page-info-empty">Click "Read Page" to capture the current tab</div>
+  </div>
+
+  <div class="fields-area" id="fields-area">
+    <!-- Dynamic fields rendered by JS -->
+  </div>
+
+  <div class="bottom-area">
+    <button class="clear-link" id="btn-clear">clear all fields</button>
+    <div class="btn-row">
+      <button class="btn-secondary" id="btn-read">📄 Read Page</button>
+      <button class="btn-ai" id="btn-extract" disabled title="Read page first, then use AI to fill fields">✨ Extract with AI</button>
+    </div>
+    <button class="btn-primary" id="btn-save">💾 Save to Google Sheet</button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

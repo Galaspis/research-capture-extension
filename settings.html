@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Research Capture — Settings</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f8fafc;
+      padding: 32px;
+      max-width: 640px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+    .subtitle { color: #6b7280; font-size: 13px; margin-bottom: 28px; }
+
+    section {
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    section h2 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .field-group { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="password"],
+    input[type="url"] {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 7px;
+      font-size: 13px;
+      color: #111827;
+      font-family: inherit;
+      transition: border-color 0.15s;
+    }
+    input:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+    }
+    .hint {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+    .hint a { color: #3b82f6; }
+
+    /* API key field with show/hide toggle */
+    .input-with-toggle {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-with-toggle input {
+      padding-right: 40px;
+    }
+    .toggle-visibility {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      color: #9ca3af;
+      padding: 0;
+      line-height: 1;
+    }
+    .toggle-visibility:hover { color: #6b7280; }
+
+    /* Clients */
+    .client-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #fafafa;
+    }
+    .client-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .client-number {
+      font-weight: 600;
+      color: #374151;
+      font-size: 13px;
+    }
+    .client-fields { display: flex; gap: 10px; }
+    .client-fields .field-group { flex: 1; margin-bottom: 0; }
+
+    /* Buttons */
+    button {
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn-primary {
+      background: #1d4ed8;
+      color: white;
+      border-color: #1d4ed8;
+      padding: 9px 24px;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-add {
+      background: white;
+      border-color: #d1d5db;
+      color: #374151;
+      font-size: 12px;
+    }
+    .btn-add:hover { background: #f9fafb; }
+    .btn-delete {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #dc2626;
+      font-size: 12px;
+      padding: 5px 10px;
+    }
+    .btn-delete:hover { background: #fee2e2; }
+
+    .save-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .save-status { font-size: 13px; }
+    .save-status.success { color: #16a34a; }
+    .save-status.error   { color: #dc2626; }
+
+    .step {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 12px;
+      color: #0369a1;
+      line-height: 1.8;
+    }
+    .step strong { color: #0c4a6e; }
+    .step code {
+      background: #e0f2fe;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>⚙ Settings</h1>
+  <p class="subtitle">Configure your API key, Google Sheet connection, and clients.</p>
+
+  <!-- Claude API -->
+  <section>
+    <h2>Claude API (for AI extraction)</h2>
+    <div class="field-group">
+      <label>API Key</label>
+      <div class="input-with-toggle">
+        <input type="password" id="api-key" placeholder="sk-ant-api03-...">
+        <button class="toggle-visibility" id="btn-toggle-key" title="Show / hide key">👁</button>
+      </div>
+      <p class="hint">Your Anthropic API key. Used only locally — never sent anywhere except api.anthropic.com.</p>
+    </div>
+  </section>
+
+  <!-- Google Sheets via GAS -->
+  <section>
+    <h2>Google Sheets Connection</h2>
+    <div class="step">
+      <strong>One-time setup:</strong><br>
+      1. Open <strong>script.google.com</strong> → New project<br>
+      2. Paste the code from <code>gas-script.js</code> into the editor<br>
+      3. Click <strong>Deploy → New deployment → Web app</strong><br>
+      4. Set "Execute as: <strong>Me</strong>", "Who has access: <strong>Anyone</strong>"<br>
+      5. Copy the Web app URL and paste it below
+    </div>
+    <div class="field-group" style="margin-top:14px;">
+      <label>Google Apps Script Web App URL</label>
+      <input type="url" id="gas-url" placeholder="https://script.google.com/macros/s/.../exec">
+      <p class="hint">One URL for all clients. The script writes to whichever Sheet ID you set per client.</p>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section>
+    <h2>Clients</h2>
+    <p class="hint" style="margin-bottom:12px;">Each client maps to a Google Spreadsheet. Find the Sheet ID in the URL:<br>
+    docs.google.com/spreadsheets/d/<strong>THIS_IS_THE_ID</strong>/edit</p>
+    <div id="clients-list"></div>
+    <button class="btn-add" id="btn-add-client">+ Add Client</button>
+  </section>
+
+  <div class="save-row">
+    <button class="btn-primary" id="btn-save">Save Settings</button>
+    <span class="save-status" id="save-status"></span>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

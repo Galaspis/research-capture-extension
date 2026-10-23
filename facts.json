@@ -1,0 +1,13 @@
+{
+ "_about": "Facts the drift monitor checks this repo's docs against. 'banned' = old names that must not appear in README/CLAUDE.md/STATUS.md/docs; 'allow' = files exempt; 'ignore' = checks that are intentional here.",
+ "repo": "research-capture-extension",
+ "database": "none (writes to Google Sheets)",
+ "hosting": "local (Chrome extension)",
+ "domain": "",
+ "url": "",
+ "services": [
+  "Google Apps Script",
+  "Claude API (optional)"
+ ],
+ "banned": []
+}
